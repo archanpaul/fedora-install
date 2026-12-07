@@ -874,6 +874,7 @@ function gnome_packages() {
     sudo dnf -y install NetworkManager-pptp-gnome NetworkManager-vpnc-gnome NetworkManager-openvpn-gnome
 
     # sudo dnf -y install calibre
+    # gsettings set org.gnome.desktop.interface text-scaling-factor 1.25
 }
 
 function tex_pandoc_packages() {
