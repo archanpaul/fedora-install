@@ -215,7 +215,7 @@ function graphics_packages() {
 function graphics_dev_packages() {
     sudo dnf -y install gtk4-devel
     # sudo dnf -y install opencv opencv-devel
-    # sudo dnf install xorg-x11-server-Xephyr xorg-x11-server-Xvfb 
+    # sudo dnf install xorg-x11-server-Xephyr xorg-x11-server-Xvfb
 }
 
 function network_packages() {
@@ -442,21 +442,23 @@ function antigravity_packages() {
     sudo ln -sf ${AG_ROOT}/antigravity-cli/antigravity-cli ${AG_ROOT}/bin/antigravity-cli
     sudo ln -sf ${AG_ROOT}/bin/antigravity-cli ${AG_ROOT}/bin/agy
 
-    # antigravity.desktop (Basic Launcher)
-    cat <<EOF | sudo tee ${AG_ROOT}/resources/antigravity.desktop
+    # antigravity-app.desktop (Basic Launcher)
+    cat <<EOF | sudo tee "${AG_ROOT}/resources/antigravity-app.desktop" > /dev/null
 [Desktop Entry]
 Type=Application
 Name=Antigravity
 Icon=${AG_ROOT}/antigravity/resources/icon.png
 Exec=${AG_ROOT}/bin/antigravity-app %F
 Terminal=false
+StartupNotify=true
+StartupWMClass=antigravity
 Categories=Development;IDE;
 MimeType=application/x-code-workspace;inode/directory;text/plain;
 EOF
-    sudo ln -sf ${AG_ROOT}/resources/antigravity.desktop /usr/share/applications/antigravity.desktop
+    sudo ln -sf "${AG_ROOT}/resources/antigravity-app.desktop" /usr/share/applications/antigravity-app.desktop
 
     # antigravity-url-handler.desktop (Hidden Basic URL Handler)
-    cat <<EOF | sudo tee ${AG_ROOT}/resources/antigravity-url-handler.desktop
+    cat <<EOF | sudo tee "${AG_ROOT}/resources/antigravity-url-handler.desktop" > /dev/null
 [Desktop Entry]
 Name=Antigravity - URL Handler
 Comment=Handle Antigravity custom URL protocols
@@ -470,10 +472,10 @@ StartupWMClass=antigravity
 Categories=Development;IDE;
 MimeType=x-scheme-handler/antigravity;
 EOF
-    sudo ln -sf ${AG_ROOT}/resources/antigravity-url-handler.desktop /usr/share/applications/antigravity-url-handler.desktop
+    sudo ln -sf "${AG_ROOT}/resources/antigravity-url-handler.desktop" /usr/share/applications/antigravity-url-handler.desktop
 
     # antigravity-ide.desktop (Full Featured IDE Launcher with Window Management)
-    cat <<EOF | sudo tee ${AG_ROOT}/resources/antigravity-ide.desktop
+    cat <<EOF | sudo tee "${AG_ROOT}/resources/antigravity-ide.desktop" > /dev/null
 [Desktop Entry]
 Name=Antigravity IDE
 CommonName=Text Editor
@@ -494,10 +496,10 @@ Name=New Empty Window
 Exec=${AG_ROOT}/bin/antigravity-ide --new-window %F
 Icon=${AG_ROOT}/antigravity-ide/resources/app/resources/linux/code.png
 EOF
-    sudo ln -sf ${AG_ROOT}/resources/antigravity-ide.desktop /usr/share/applications/antigravity-ide.desktop
+    sudo ln -sf "${AG_ROOT}/resources/antigravity-ide.desktop" /usr/share/applications/antigravity-ide.desktop
 
     # antigravity-ide-url-handler.desktop (Hidden Full IDE URL Handler)
-    cat <<EOF | sudo tee ${AG_ROOT}/resources/antigravity-ide-url-handler.desktop
+    cat <<EOF | sudo tee "${AG_ROOT}/resources/antigravity-ide-url-handler.desktop" > /dev/null
 [Desktop Entry]
 Name=Antigravity IDE - URL Handler
 Comment=Handle Antigravity custom URL protocols
@@ -509,9 +511,9 @@ NoDisplay=true
 StartupNotify=true
 StartupWMClass=antigravity
 Categories=Development;IDE;
-MimeType=x-scheme-handler/antigravity;x-scheme-handler/antigravity-ide;
+MimeType=x-scheme-handler/antigravity-ide;
 EOF
-    sudo ln -sf ${AG_ROOT}/resources/antigravity-ide-url-handler.desktop /usr/share/applications/antigravity-ide-url-handler.desktop
+    sudo ln -sf "${AG_ROOT}/resources/antigravity-ide-url-handler.desktop" /usr/share/applications/antigravity-ide-url-handler.desktop
 
     # Update the system-wide desktop database
     sudo update-desktop-database /usr/share/applications/
@@ -521,14 +523,14 @@ EOF
     # xdg-open "antigravity://oauth-success"
     # xdg-open "antigravity-ide://oauth-success"
 
-    cat <<EOF | sudo tee /etc/profile.d/antigravity.sh
+    cat <<EOF | sudo tee /etc/profile.d/antigravity.sh > /dev/null
 export ANTIGRAVITY_ROOT=${AG_ROOT}
 export PATH=\$PATH:\$ANTIGRAVITY_ROOT/bin
 EOF
     # source /etc/profile.d/antigravity.sh
 
-    sudo chown -R root:wheel ${AG_ROOT}
-    sudo chmod -R u+rwX,go+rwX,o-w ${AG_ROOT}
+    sudo chown -R root:root "${AG_ROOT}"
+    sudo chmod -R u+rwX,go+rX,go-w "${AG_ROOT}"
 
     # Restrict Antigravity memory usage.
     # cat <<EOF | sudo tee /etc/systemd/system/antigravity-total.slice
@@ -652,10 +654,10 @@ EOF
     sudo chown -R root:wheel ${ANDROID_HOME}
     sudo chmod -R u+rwX,go+rwX,o-w ${ANDROID_HOME}
 
-    sudo dnf -y copr enable zeno/scrcpy
+    # sudo dnf -y copr enable zeno/scrcpy
     # rpmfusion_repo
     # sudo dnf -y --allowerasing install ffmpeg-free
-    sudo dnf -y install scrcpy
+    # sudo dnf -y install scrcpy
 }
 
 function android-studio_package(){
