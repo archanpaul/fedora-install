@@ -41,9 +41,6 @@
     },
     "breadcrumbs.enabled": true,
     "C_Cpp.clang_format_fallbackStyle": "\"{ BasedOnStyle: Google, IndentWidth: 4, ColumnLimit: 0}\"",
-    "continue.enableNextEdit": false,
-    "continue.enableTabAutocomplete": true,
-    "continue.telemetryEnabled": false,
     "dart.checkForSdkUpdates": false,
     "dart.debugSdkLibraries": false,
     "dart.devToolsBrowser": "default",
@@ -89,7 +86,6 @@
     ],
     "go.testTimeout": "5m",
     "go.toolsManagement.autoUpdate": true,
-    "go.useLanguageServer": true,
     "go.vetFlags": [
         "-composites=false"
     ],
@@ -100,7 +96,7 @@
         "%load_ext autoreload",
         "%autoreload 2"
     ],
-    "markdown.preview.fontFamily": "'Literata', 'Calibri','Fira Sans','Noto Sans','Droid Sans'",
+    "markdown.preview.fontFamily": "'Calibri', 'Literata', 'Fira Sans','Noto Sans','Droid Sans'",
     "markdown.preview.fontSize": 18,
     "markdown.preview.lineHeight": 1.5,
     "markdown.preview.typographer": true,
@@ -136,5 +132,10 @@
     "workbench.preferredDarkColorTheme": "GitHub Dark Dimmed",
     "workbench.preferredLightColorTheme": "GitHub Light",
     "workbench.sideBar.location": "left",
-    "workbench.startupEditor": "none"
+    "workbench.startupEditor": "none",
+    "claudeCode.preferredLocation": "panel",
+    "editor.largeFileOptimizations": false,
+    "window.density.layout": "compact",
+    "claudeCode.hideOnboarding": true,
+    "claudeCode.newLook": true
 }
