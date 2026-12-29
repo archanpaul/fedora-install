@@ -132,6 +132,7 @@ function devtool_packages() {
     sudo dnf -y install boost-devel
 
     sudo dnf -y install git git-lfs
+    sudo dnf -y install libsecret libsecret-devel
 }
 
 function rpm_devtool_packages() {
@@ -214,7 +215,7 @@ function graphics_packages() {
 function graphics_dev_packages() {
     sudo dnf -y install gtk4-devel
     # sudo dnf -y install opencv opencv-devel
-    # sudo dnf install xorg-x11-server-Xephyr xorg-x11-server-Xvfb dbus-daemon
+    # sudo dnf install xorg-x11-server-Xephyr xorg-x11-server-Xvfb 
 }
 
 function network_packages() {
@@ -290,14 +291,15 @@ function go_extra_packages() {
         # VSCode go plugin dependencies
         export GO111MODULE=on
         go install -v golang.org/x/tools/gopls@latest
-        go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+        go install -v github.com/golangci/golangci-lint/cmd/golangci-lint@latest
         go install -v golang.org/x/tools/cmd/goimports@latest
         go install -v github.com/go-delve/delve/cmd/dlv@latest
+	go install -v github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 
         # grpc protobuf
-        go install github.com/bufbuild/buf/cmd/buf@latest
-        go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-        go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+        go install -v github.com/bufbuild/buf/cmd/buf@latest
+        go install -v google.golang.org/protobuf/cmd/protoc-gen-go@latest
+        go install -v google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 
         # gomobile
         go install -v golang.org/x/mobile/cmd/gobind@latest
@@ -435,7 +437,7 @@ function antigravity_packages() {
     sudo tar -zxf "${AG_CLI_FILE}" -C ${AG_ROOT}/antigravity-cli/ || return 1
     sudo mv ${AG_ROOT}/antigravity-cli/antigravity ${AG_ROOT}/antigravity-cli/antigravity-cli
 
-    sudo ln -sf ${AG_ROOT}/antigravity/antigravity ${AG_ROOT}/bin/antigravity
+    sudo ln -sf ${AG_ROOT}/antigravity/antigravity-app ${AG_ROOT}/bin/antigravity-app
     sudo ln -sf ${AG_ROOT}/antigravity-ide/bin/antigravity-ide ${AG_ROOT}/bin/antigravity-ide
     sudo ln -sf ${AG_ROOT}/antigravity-cli/antigravity-cli ${AG_ROOT}/bin/antigravity-cli
     sudo ln -sf ${AG_ROOT}/bin/antigravity-cli ${AG_ROOT}/bin/agy
@@ -446,7 +448,7 @@ function antigravity_packages() {
 Type=Application
 Name=Antigravity
 Icon=${AG_ROOT}/antigravity/resources/icon.png
-Exec=${AG_ROOT}/bin/antigravity %F
+Exec=${AG_ROOT}/bin/antigravity-app %F
 Terminal=false
 Categories=Development;IDE;
 MimeType=application/x-code-workspace;inode/directory;text/plain;
@@ -459,7 +461,7 @@ EOF
 Name=Antigravity - URL Handler
 Comment=Handle Antigravity custom URL protocols
 GenericName=Text Editor
-Exec=${AG_ROOT}/bin/antigravity --open-url %U
+Exec=${AG_ROOT}/bin/antigravity-app --open-url %U
 Icon=${AG_ROOT}/antigravity/resources/icon.png
 Type=Application
 NoDisplay=true

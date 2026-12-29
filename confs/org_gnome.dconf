@@ -5,7 +5,16 @@ window-width=1095
 [Ptyxis]
 default-profile-uuid='160aa9bb3b5574d345bd603f6b1fbb85'
 profile-uuids=['160aa9bb3b5574d345bd603f6b1fbb85']
-window-size=(uint32 114, uint32 43)
+window-size=(uint32 138, uint32 37)
+
+[Showtime/State]
+is-maximized=false
+looping=true
+
+[Snapshot]
+is-maximized=false
+window-height=640
+window-width=800
 
 [TextEditor]
 highlight-current-line=true
@@ -15,8 +24,18 @@ show-right-margin=true
 style-scheme='Adwaita-dark'
 tab-width=uint32 4
 
+[calculator]
+base=10
+button-mode='basic'
+history-tape=[('6500×12', '78000'), ('78000÷92', '847.826086957'), ('5×12', '60'), ('60×1000', '60000'), ('60000÷1000', '60'), ('5×12', '60'), ('60×1000', '60000'), ('25000÷150000', '0.166666667'), ('2.26×100000000', '226000000'), ('226000000÷6.68', '33832335.329341317'), ('263.14÷ 1384.78', '0.190022964'), ('0.032×100', '3.2')]
+source-units=['degree']
+target-units=['radian']
+unit-category='angle'
+window-maximized=false
+window-size=(431, 616)
+
 [control-center]
-last-panel='power'
+last-panel='display'
 window-state=(1242, 1001, false)
 
 [desktop/a11y/magnifier]
@@ -43,8 +62,8 @@ translate=true
 [desktop/background]
 color-shading-type='solid'
 picture-options='zoom'
-picture-uri='file:///home/arp/.local/share/backgrounds/2026-12-14-15-26-56-geometric-abstract-background-futuristic-dark-theme-dark-blu.jpg'
-picture-uri-dark='file:///home/arp/.local/share/backgrounds/2026-12-14-15-26-56-geometric-abstract-background-futuristic-dark-theme-dark-blu.jpg'
+picture-uri='file:///home/arp/.local/share/backgrounds/2026-12-17-16-24-14-geometric-abstract-background-futuristic-dark-theme-dark-blu.jpg'
+picture-uri-dark='file:///home/arp/.local/share/backgrounds/2026-12-17-16-24-14-geometric-abstract-background-futuristic-dark-theme-dark-blu.jpg'
 primary-color='#000000000000'
 secondary-color='#000000000000'
 
@@ -76,7 +95,7 @@ show-battery-percentage=true
 text-scaling-factor=1.2
 
 [desktop/notifications]
-application-children=['org-gnome-software', 'org-gnome-ptyxis', 'google-chrome', 'com-microsoft-vscode', 'org-mozilla-firefox', 'claude-desktop-unofficial', 'gnome-about-panel', 'chromium-browser']
+application-children=['org-gnome-software', 'org-gnome-ptyxis', 'google-chrome', 'com-microsoft-vscode', 'org-mozilla-firefox', 'claude-desktop-unofficial', 'gnome-about-panel', 'chromium-browser', 'com-spotify-client', 'org-gnome-showtime', 'msedge-hnpfjngllnobngcgfapefoaidbinmjnm-default', 'microsoft-edge', 'gnome-power-panel', 'org-gnome-nautilus']
 show-in-lock-screen=false
 
 [desktop/notifications/application/chromium-browser]
@@ -88,14 +107,32 @@ application-id='claude-desktop-unofficial.desktop'
 [desktop/notifications/application/com-microsoft-vscode]
 application-id='com.microsoft.VSCode.desktop'
 
+[desktop/notifications/application/com-spotify-client]
+application-id='com.spotify.Client.desktop'
+
 [desktop/notifications/application/gnome-about-panel]
 application-id='gnome-about-panel.desktop'
+
+[desktop/notifications/application/gnome-power-panel]
+application-id='gnome-power-panel.desktop'
 
 [desktop/notifications/application/google-chrome]
 application-id='google-chrome.desktop'
 
+[desktop/notifications/application/microsoft-edge]
+application-id='microsoft-edge.desktop'
+
+[desktop/notifications/application/msedge-hnpfjngllnobngcgfapefoaidbinmjnm-default]
+application-id='msedge-hnpfjngllnobngcgfapefoaidbinmjnm-Default.desktop'
+
+[desktop/notifications/application/org-gnome-nautilus]
+application-id='org.gnome.Nautilus.desktop'
+
 [desktop/notifications/application/org-gnome-ptyxis]
 application-id='org.gnome.Ptyxis.desktop'
+
+[desktop/notifications/application/org-gnome-showtime]
+application-id='org.gnome.Showtime.desktop'
 
 [desktop/notifications/application/org-gnome-software]
 application-id='org.gnome.Software.desktop'
@@ -122,7 +159,7 @@ daily-limit-seconds=uint32 28800
 [desktop/screensaver]
 color-shading-type='solid'
 picture-options='zoom'
-picture-uri='file:///home/arp/.local/share/backgrounds/2026-12-14-15-26-56-geometric-abstract-background-futuristic-dark-theme-dark-blu.jpg'
+picture-uri='file:///home/arp/.local/share/backgrounds/2026-12-17-16-24-14-geometric-abstract-background-futuristic-dark-theme-dark-blu.jpg'
 primary-color='#000000000000'
 secondary-color='#000000000000'
 
@@ -130,7 +167,7 @@ secondary-color='#000000000000'
 sort-order=['org.gnome.Settings.desktop', 'org.gnome.Contacts.desktop', 'org.gnome.Nautilus.desktop']
 
 [desktop/session]
-idle-delay=uint32 0
+idle-delay=uint32 300
 
 [desktop/sound]
 event-sounds=false
@@ -156,6 +193,7 @@ window-width=1258
 [gnome-system-monitor/proctree]
 col-26-visible=false
 col-26-width=0
+enable-switchable-authentication=false
 
 enable-switchable-authentication=false
 
@@ -184,7 +222,7 @@ night-mode=false
 annot-color='yellow'
 continuous=true
 dual-page=false
-dual-page-odd-left=false
+dual-page-odd-left=true
 enable-spellchecking=true
 eraser-mode-objects='true'
 highlight-color='yellow'
@@ -192,23 +230,29 @@ highlight-stroke=2.0
 pen-color='blue'
 pen-stroke=1.0
 show-sidebar=true
-sidebar-page='links'
+sidebar-page='thumbnails'
 sizing-mode='automatic'
 text-color='blue'
-window-height=1712
-window-width=2007
+window-height=1698
+window-width=1622
+
+[portal/filechooser/com.google.Chrome]
+last-folder-path='/home/arp/Downloads'
 
 [portal/filechooser/com.microsoft.VSCode]
-last-folder-path='/home/arp/workspace/research_workspace/pruned_lora.git'
+last-folder-path='/home/arp/workspace/aegiscore_cloud.workspace/aegiscorecloud_ics.workspace'
 
 [portal/filechooser/org.gnome.Settings]
 last-folder-path='/home/arp/Pictures/Wallpapers'
 
 [settings-daemon/plugins/color]
+night-light-enabled=true
 night-light-schedule-automatic=false
+night-light-schedule-from=6.0
+night-light-temperature=uint32 4700
 
 [settings-daemon/plugins/housekeeping]
-donation-reminder-last-shown=int64 1797252563440609
+donation-reminder-last-shown=int64 1797508431391122
 
 [settings-daemon/plugins/media-keys]
 custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']
@@ -219,16 +263,17 @@ command='systemctl suspend'
 name='Suspend'
 
 [settings-daemon/plugins/power]
-power-saver-profile-on-low-battery=false
+power-saver-profile-on-low-battery=true
 sleep-inactive-ac-timeout=7200
-sleep-inactive-ac-type='nothing'
-sleep-inactive-battery-type='nothing'
+sleep-inactive-ac-type='suspend'
+sleep-inactive-battery-type='suspend'
 
 [shell]
 app-picker-layout=[{'org.gnome.Connections.desktop': <{'position': <0>}>, 'org.gnome.Software.desktop': <{'position': <1>}>, 'org.gnome.Calendar.desktop': <{'position': <2>}>, 'org.gnome.Decibels.desktop': <{'position': <3>}>, 'org.gnome.Showtime.desktop': <{'position': <4>}>, 'org.gnome.Snapshot.desktop': <{'position': <5>}>, 'org.gnome.Loupe.desktop': <{'position': <6>}>, 'gimp.desktop': <{'position': <7>}>, 'org.inkscape.Inkscape.desktop': <{'position': <8>}>, 'com.github.johnfactotum.Foliate.desktop': <{'position': <9>}>, 'org.gnome.Papers.desktop': <{'position': <10>}>, 'calibre-gui.desktop': <{'position': <11>}>, 'chromium-browser.desktop': <{'position': <12>}>, 'org.torproject.torbrowser-launcher.desktop': <{'position': <13>}>, 'net.thunderbird.Thunderbird.desktop': <{'position': <14>}>, 'transmission-gtk.desktop': <{'position': <15>}>, 'com.obsproject.Studio.desktop': <{'position': <16>}>, 'com.spotify.Client.desktop': <{'position': <17>}>, 'ai.lmstudio.lm-studio.desktop': <{'position': <18>}>, 'android-studio.desktop': <{'position': <19>}>, 'scrcpy.desktop': <{'position': <20>}>, 'org.gnome.Boxes.desktop': <{'position': <21>}>, 'virt-manager.desktop': <{'position': <22>}>, 'msedge-hnpfjngllnobngcgfapefoaidbinmjnm-Default.desktop': <{'position': <23>}>}, {'org.gnome.clocks.desktop': <{'position': <0>}>, 'org.gnome.Weather.desktop': <{'position': <1>}>, 'org.gnome.Maps.desktop': <{'position': <2>}>, 'org.gnome.font-viewer.desktop': <{'position': <3>}>, 'org.gnome.Characters.desktop': <{'position': <4>}>, 'org.gnome.SimpleScan.desktop': <{'position': <5>}>, 'libreoffice-calc.desktop': <{'position': <6>}>, 'libreoffice-draw.desktop': <{'position': <7>}>, 'libreoffice-impress.desktop': <{'position': <8>}>, 'libreoffice-math.desktop': <{'position': <9>}>, 'libreoffice-writer.desktop': <{'position': <10>}>, 'org.fedoraproject.MediaWriter.desktop': <{'position': <11>}>, 'org.pitivi.Pitivi.desktop': <{'position': <12>}>, 'org.gnome.SoundRecorder.desktop': <{'position': <13>}>, 'org.torproject.torbrowser-launcher.settings.desktop': <{'position': <14>}>, 'gtk-v4l.desktop': <{'position': <15>}>, 'org.gnome.Logs.desktop': <{'position': <16>}>, 'org.gnome.Firmware.desktop': <{'position': <17>}>, 'org.gnome.Settings.desktop': <{'position': <18>}>, 'org.gnome.Extensions.desktop': <{'position': <19>}>, 'org.gnome.tweaks.desktop': <{'position': <20>}>, 'org.gnome.DiskUtility.desktop': <{'position': <21>}>, 'org.gnome.baobab.desktop': <{'position': <22>}>, 'org.neovim.nvim.desktop': <{'position': <23>}>}, {'jupyter-notebook.desktop': <{'position': <0>}>, 'jupyterlab.desktop': <{'position': <1>}>, 'org.gnome.Contacts.desktop': <{'position': <2>}>, 'java-latest-openjdk-jconsole.desktop': <{'position': <3>}>, 'org.freedesktop.MalcontentControl.desktop': <{'position': <4>}>, 'org.gnome.Yelp.desktop': <{'position': <5>}>, 'org.gnome.Tour.desktop': <{'position': <6>}>, 'scrcpy-console.desktop': <{'position': <7>}>}]
 enabled-extensions=['background-logo@fedorahosted.org', 'apps-menu@gnome-shell-extensions.gcampax.github.com', 'dash-to-panel@jderose9.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com', 'screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com']
 favorite-apps=['org.gnome.SystemMonitor.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Ptyxis.desktop', 'claude-desktop-unofficial.desktop', 'antigravity.desktop', 'com.microsoft.VSCode.desktop', 'antigravity-ide.desktop', 'md.obsidian.Obsidian.desktop', 'com.arputer.knowledge_hive.desktop', 'org.mozilla.firefox.desktop', 'google-chrome.desktop', 'microsoft-edge.desktop']
 last-selected-power-profile='performance'
+remember-mount-password=false
 welcome-dialog-last-shown-version='51.2'
 
 [shell/extensions/dash-to-panel]
@@ -248,7 +293,7 @@ leftbox-padding=0
 leftbox-size=16
 overview-click-to-exit=true
 panel-anchors='{"GSM-506NTTQK4097":"MIDDLE","LEN-0x00000000":"MIDDLE"}'
-panel-element-positions='{"GSM-506NTTQK4097":[{"element":"showAppsButton","visible":true,"position":"stackedTL"},{"element":"activitiesButton","visible":true,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"stackedTL"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}]}'
+panel-element-positions='{"GSM-506NTTQK4097":[{"element":"showAppsButton","visible":true,"position":"stackedTL"},{"element":"activitiesButton","visible":true,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"stackedTL"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}],"LEN-0x00000000":[{"element":"showAppsButton","visible":true,"position":"stackedTL"},{"element":"activitiesButton","visible":true,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"stackedTL"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}]}'
 panel-element-positions-monitors-sync=true
 panel-lengths='{"GSM-506NTTQK4097":-1,"LEN-0x00000000":-1}'
 panel-positions='{}'
@@ -273,9 +318,11 @@ show-screenshot-ui=['<Shift><Super>s']
 locations=@av []
 
 [software]
-check-timestamp=int64 1797386927
+check-timestamp=int64 1798524182
 first-run=false
-flatpak-purge-timestamp=int64 1797394025
+flatpak-purge-timestamp=int64 1798431751
+security-timestamp=int64 1797664682346938
+update-notification-timestamp=int64 1798349994
 
 [tweaks]
 show-extensions-notice=false
